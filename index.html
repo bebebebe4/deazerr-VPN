@@ -131,17 +131,18 @@
   <div class="toast" id="toast">Ссылка скопирована</div>
 
 <script>
-  const SUB_URL  = "https://bebebebe4.github.io/deazerr-VPN/deazerr.txt";
-  const HAPP_URL = "happ://add/" + SUB_URL;
+  const OPEN_PAGE = "https://bebebebe4.github.io/deazerr-VPN/open.html";
+  const SUB_URL   = "https://bebebebe4.github.io/deazerr-VPN/deazerr.txt";
 
   const addBtn = document.getElementById("addBtn");
   const addBtnBottom = document.getElementById("addBtnBottom");
   const modal = document.getElementById("fallback");
   const modalOpen = document.getElementById("modalOpen");
 
-  addBtn.href = HAPP_URL;
-  addBtnBottom.href = HAPP_URL;
-  modalOpen.href = HAPP_URL;
+  // Все кнопки ведут на страницу-редирект, которая откроется в браузере
+  addBtn.href = OPEN_PAGE;
+  addBtnBottom.href = OPEN_PAGE;
+  modalOpen.href = OPEN_PAGE;
 
   const tg = window.Telegram?.WebApp;
   const inTelegram = !!tg && tg.initData !== "";
@@ -164,18 +165,16 @@
     if (e) e.preventDefault();
     haptic("medium");
     if (inTelegram) {
+      // В Telegram открываем open.html во внешнем браузере
       try {
-        tg.openLink(HAPP_URL);
+        tg.openLink(OPEN_PAGE);
       } catch(err) {
-        modal.classList.add("show");
+        window.open(OPEN_PAGE, "_blank");
       }
-      // Если Telegram молча заблокировал схему — через 1.5 сек покажем запасной экран
-      setTimeout(() => {
-        if (!document.hidden) modal.classList.add("show");
-      }, 1500);
       return;
     }
-    window.location.href = HAPP_URL;
+    // В обычном браузере — сразу на open.html
+    window.location.href = OPEN_PAGE;
   }
 
   if (inTelegram) {
@@ -201,6 +200,6 @@
   document.getElementById("copyBtn").addEventListener("click", copySub);
   document.getElementById("modalCopy").addEventListener("click", copySub);
   document.getElementById("modalClose").addEventListener("click", () => modal.classList.remove("show"));
-</script>
+    </script>
 </body>
 </html>
