@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Открываем Happ…</title>
+<style>
+  body{font-family:system-ui,Arial,sans-serif;background:#120a2a;color:#f2f0ff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center}
+  .box{padding:24px}
+  h1{font-size:20px;margin:0 0 10px}
+  p{color:#b9b1e6;font-size:14px;line-height:1.5}
+  a{color:#67e8f9}
+</style>
+</head>
+<body>
+  <div class="box">
+    <h1>Открываем Happ…</h1>
+    <p>Если приложение не открылось автоматически — <a id="manual" href="#">нажми сюда</a>.</p>
+  </div>
+<script>
+  const SUB_URL = "https://bebebebe4.github.io/deazerr-VPN/deazerr.txt";
+  const HAPP_URL = "happ://add/" + SUB_URL;
+
+  document.getElementById("manual").href = HAPP_URL;
+
+  // сразу пробуем открыть Happ через браузер
+  window.location.href = HAPP_URL;
+
+  // если через 2 сек всё ещё на странице — покажем подсказку
+  setTimeout(() => {
+    const p = document.querySelector("p");
+    p.innerHTML = 'Happ не открылся сам. Нажми <a href="' + HAPP_URL + '">сюда</a>, чтобы открыть вручную.';
+  }, 2000);
+</script>
+</body>
+</html>
