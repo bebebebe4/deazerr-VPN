@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deazerr VPN</title>
+<meta name="theme-color" content="#120a2a">
+<link rel="manifest" href="/deazerr-VPN/manifest.json">
+<link rel="apple-touch-icon" href="/deazerr-VPN/icon-192.png">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   :root{
@@ -45,6 +48,7 @@
   .btn.primary{background:linear-gradient(135deg,var(--lemon),#fef08a);color:#2a1a00}
   .btn.ghost{margin-top:12px;background:linear-gradient(180deg,#3a2680,#2a1a5c)}
   .btn.download{margin-top:12px;background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04212b}
+  .btn.install{margin-top:12px;background:linear-gradient(135deg,#a3e635,#22d3ee);color:#04212b}
   .btn .ico{font-size:20px}
   .hint{margin:10px 2px 0;font-size:12.5px;line-height:1.4;color:var(--ink-soft);text-align:center;font-weight:600}
   .features{display:grid;gap:10px;margin-top:18px}
@@ -64,12 +68,6 @@
   body.not-tg .bottom-bar{display:block}
   .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#0b0620;color:#fff;border:2px solid var(--cyan);padding:11px 18px;border-radius:999px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:.22s ease;box-shadow:0 0 26px rgba(34,211,238,.5);z-index:60}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  .modal{position:fixed;inset:0;background:rgba(9,5,20,.78);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
-  .modal.show{display:flex}
-  .modal-card{background:#1b1140;border:3px solid var(--edge);border-radius:24px;padding:20px;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-  .modal-card h3{margin:0 0 8px;font-size:20px}
-  .modal-card p{margin:0 0 14px;font-size:14px;color:var(--ink-soft);line-height:1.45}
-  .modal-actions{display:flex;flex-direction:column;gap:10px}
 </style>
 </head>
 <body class="not-tg">
@@ -88,6 +86,7 @@
       <a class="btn primary" id="addBtn" href="#"><span class="ico">⚡</span> Добавить в Happ</a>
       <button class="btn ghost" id="copyBtn" type="button"><span class="ico">📋</span> Скопировать ссылку на подписку</button>
       <a class="btn download" href="https://github.com/Happ-proxy/happ-android/releases/latest" target="_blank" rel="noopener"><span class="ico">⬇️</span> Скачать Happ для Android</a>
+      <button class="btn install" id="installBtn" type="button" style="display:none"><span class="ico">📲</span> Установить приложение</button>
       <div class="hint">На Android Happ откроется сам и подтянет серверы.<br>На ПК и iOS — скопируй ссылку и вставь в «Подписки».</div>
     </div>
 
@@ -109,23 +108,11 @@
       <div class="server"><span class="flag">🇷🇺</span><div><div class="name">Moscow 10461</div><div class="meta">VLESS · TCP · Reality</div></div><span class="ping">Vision</span></div>
     </div>
 
-    <div class="foot">Deazerr VPN · Happ Android · Telegram Mini App</div>
+    <div class="foot">Deazerr VPN · Happ Android · Telegram Mini App · PWA</div>
   </div>
 
   <div class="bottom-bar">
     <a class="btn primary" id="addBtnBottom" href="#"><span class="ico">⚡</span> Подключить Happ</a>
-  </div>
-
-  <div class="modal" id="fallback">
-    <div class="modal-card">
-      <h3>Почти готово</h3>
-      <p>Telegram не пустил Happ напрямую. Нажми кнопку ниже — откроется браузер, и Happ сам добавит подписку.</p>
-      <div class="modal-actions">
-        <a class="btn primary" id="modalOpen" href="#"><span class="ico">⚡</span> Открыть Happ</a>
-        <button class="btn ghost" id="modalCopy" type="button"><span class="ico">📋</span> Скопировать ссылку</button>
-        <button class="btn ghost" id="modalClose" type="button">Закрыть</button>
-      </div>
-    </div>
   </div>
 
   <div class="toast" id="toast">Ссылка скопирована</div>
@@ -136,13 +123,9 @@
 
   const addBtn = document.getElementById("addBtn");
   const addBtnBottom = document.getElementById("addBtnBottom");
-  const modal = document.getElementById("fallback");
-  const modalOpen = document.getElementById("modalOpen");
 
-  // Все кнопки ведут на страницу-редирект, которая откроется в браузере
   addBtn.href = OPEN_PAGE;
   addBtnBottom.href = OPEN_PAGE;
-  modalOpen.href = OPEN_PAGE;
 
   const tg = window.Telegram?.WebApp;
   const inTelegram = !!tg && tg.initData !== "";
@@ -150,6 +133,7 @@
   function haptic(type="light"){ try { tg?.HapticFeedback?.impactOccurred(type); } catch(e){} }
 
   async function copySub(){
+    haptic("light");
     try { await navigator.clipboard.writeText(SUB_URL); }
     catch(e){
       const ta = document.createElement("textarea");
@@ -157,7 +141,6 @@
       document.execCommand("copy"); ta.remove();
     }
     const t = document.getElementById("toast");
-    t.textContent = "Ссылка скопирована";
     t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800);
   }
 
@@ -165,15 +148,9 @@
     if (e) e.preventDefault();
     haptic("medium");
     if (inTelegram) {
-      // В Telegram открываем open.html во внешнем браузере
-      try {
-        tg.openLink(OPEN_PAGE);
-      } catch(err) {
-        window.open(OPEN_PAGE, "_blank");
-      }
+      try { tg.openLink(OPEN_PAGE); } catch(err) { window.location.href = OPEN_PAGE; }
       return;
     }
-    // В обычном браузере — сразу на open.html
     window.location.href = OPEN_PAGE;
   }
 
@@ -184,7 +161,6 @@
     try { tg.setHeaderColor("#120a2a"); } catch(e){}
     try { tg.setBackgroundColor("#120a2a"); } catch(e){}
     try { tg.enableClosingConfirmation(); } catch(e){}
-
     try {
       tg.MainButton.setText("⚡ Подключить Happ");
       tg.MainButton.color = "#fde047";
@@ -196,10 +172,30 @@
 
   addBtn.addEventListener("click", openHapp);
   addBtnBottom.addEventListener("click", openHapp);
-
   document.getElementById("copyBtn").addEventListener("click", copySub);
-  document.getElementById("modalCopy").addEventListener("click", copySub);
-  document.getElementById("modalClose").addEventListener("click", () => modal.classList.remove("show"));
-    </script>
+
+  // PWA
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/deazerr-VPN/sw.js", { scope: "/deazerr-VPN/" });
+  }
+
+  let deferredPrompt = null;
+  const installBtn = document.getElementById("installBtn");
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.style.display = "flex";
+  });
+  installBtn?.addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === "accepted") installBtn.style.display = "none";
+    deferredPrompt = null;
+  });
+  window.addEventListener("appinstalled", () => {
+    installBtn.style.display = "none";
+  });
+</script>
 </body>
 </html>
