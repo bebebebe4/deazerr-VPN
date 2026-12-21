@@ -49,6 +49,7 @@
   .btn.ghost{margin-top:12px;background:linear-gradient(180deg,#3a2680,#2a1a5c)}
   .btn.download{margin-top:12px;background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04212b}
   .btn.install{margin-top:12px;background:linear-gradient(135deg,#a3e635,#22d3ee);color:#04212b}
+  .btn.ios{margin-top:12px;background:linear-gradient(135deg,#1e293b,#334155);color:#fff}
   .btn .ico{font-size:20px}
   .hint{margin:10px 2px 0;font-size:12.5px;line-height:1.4;color:var(--ink-soft);text-align:center;font-weight:600}
   .features{display:grid;gap:10px;margin-top:18px}
@@ -68,6 +69,14 @@
   body.not-tg .bottom-bar{display:block}
   .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#0b0620;color:#fff;border:2px solid var(--cyan);padding:11px 18px;border-radius:999px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:.22s ease;box-shadow:0 0 26px rgba(34,211,238,.5);z-index:60}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .ios-box{margin-top:18px;background:linear-gradient(180deg,var(--card),var(--card2));border:3px solid var(--edge);border-radius:26px;padding:16px;box-shadow:0 8px 0 rgba(0,0,0,.55), 0 20px 50px rgba(34,211,238,.18), inset 0 1px 0 rgba(255,255,255,.08)}
+  .ios-box h2{margin:0 0 10px;font-size:18px;letter-spacing:-.01em}
+  .ios-box ol{margin:0 0 14px 18px;padding:0;color:var(--ink-soft);font-size:13.5px;line-height:1.5}
+  .ios-box li{margin-bottom:6px}
+  .ios-box li b{color:#fff}
+  .qr{display:flex;justify-content:center;margin:10px 0 4px}
+  .qr img{width:180px;height:180px;border-radius:16px;border:3px solid var(--edge);background:#fff;padding:6px}
+  .qr-cap{text-align:center;font-size:11.5px;color:var(--ink-soft);font-weight:700;margin-top:4px}
 </style>
 </head>
 <body class="not-tg">
@@ -108,7 +117,32 @@
       <div class="server"><span class="flag">🇷🇺</span><div><div class="name">Moscow 10461</div><div class="meta">VLESS · TCP · Reality</div></div><span class="ping">Vision</span></div>
     </div>
 
-    <div class="foot">Deazerr VPN · Happ Android · Telegram Mini App · PWA</div>
+    <!-- Блок iOS -->
+    <div class="ios-box" id="ios">
+      <h2>📱 iPhone / iPad</h2>
+      <ol>
+        <li>Установи <b>Streisand</b> из App Store.</li>
+        <li>Открой Streisand → <b>+</b> → <b>Add subscription</b>.</li>
+        <li>Вставь ссылку на подписку (кнопка ниже).</li>
+        <li>Выбери сервер и нажми <b>Connect</b>.</li>
+        <li>Разреши VPN-профиль в iOS (пароль / Face ID).</li>
+      </ol>
+
+      <a class="btn ios" href="https://apps.apple.com/app/streisand/id6450534064" target="_blank" rel="noopener">
+        <span class="ico">⬇️</span> Скачать Streisand (App Store)
+      </a>
+
+      <button class="btn ghost" id="copyIosBtn" type="button" style="margin-top:12px">
+        <span class="ico">📋</span> Скопировать ссылку для iOS
+      </button>
+
+      <div class="qr">
+        <img id="qrImg" alt="QR-код подписки" />
+      </div>
+      <div class="qr-cap">Наведи камеру iPhone, чтобы открыть подписку</div>
+    </div>
+
+    <div class="foot">Deazerr VPN · Happ Android · Streisand iOS · Telegram Mini App · PWA</div>
   </div>
 
   <div class="bottom-bar">
@@ -126,6 +160,10 @@
 
   addBtn.href = OPEN_PAGE;
   addBtnBottom.href = OPEN_PAGE;
+
+  // QR-код подписки
+  document.getElementById("qrImg").src =
+    "https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=" + encodeURIComponent(SUB_URL);
 
   const tg = window.Telegram?.WebApp;
   const inTelegram = !!tg && tg.initData !== "";
@@ -173,6 +211,7 @@
   addBtn.addEventListener("click", openHapp);
   addBtnBottom.addEventListener("click", openHapp);
   document.getElementById("copyBtn").addEventListener("click", copySub);
+  document.getElementById("copyIosBtn").addEventListener("click", copySub);
 
   // PWA
   if ("serviceWorker" in navigator) {
