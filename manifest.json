@@ -1,0 +1,26 @@
+{
+  "name": "Deazerr VPN",
+  "short_name": "Deazerr VPN",
+  "description": "Бесплатный VPN навсегда — 8 серверов, VLESS Reality",
+  "start_url": "/deazerr-VPN/",
+  "scope": "/deazerr-VPN/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120a2a",
+  "theme_color": "#120a2a",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "/deazerr-VPN/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/deazerr-VPN/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
