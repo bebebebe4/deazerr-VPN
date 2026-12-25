@@ -49,7 +49,7 @@
   .btn.ghost{margin-top:12px;background:linear-gradient(180deg,#3a2680,#2a1a5c)}
   .btn.download{margin-top:12px;background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04212b}
   .btn.install{margin-top:12px;background:linear-gradient(135deg,#a3e635,#22d3ee);color:#04212b}
-  .btn.ios{margin-top:12px;background:linear-gradient(135deg,#f97316,#fb923c);color:#1a0b00}
+  .btn.ios{margin-top:12px;background:linear-gradient(135deg,#1e293b,#334155);color:#fff}
   .btn .ico{font-size:20px}
   .hint{margin:10px 2px 0;font-size:12.5px;line-height:1.4;color:var(--ink-soft);text-align:center;font-weight:600}
   .features{display:grid;gap:10px;margin-top:18px}
@@ -74,10 +74,22 @@
   .ios-box ol{margin:0 0 14px 18px;padding:0;color:var(--ink-soft);font-size:13.5px;line-height:1.5}
   .ios-box li{margin-bottom:6px}
   .ios-box li b{color:#fff}
-  .ios-note{font-size:13px;color:var(--ink-soft);margin:0 0 10px;line-height:1.45}
   .qr{display:flex;justify-content:center;margin:10px 0 4px}
   .qr img{width:180px;height:180px;border-radius:16px;border:3px solid var(--edge);background:#fff;padding:6px}
   .qr-cap{text-align:center;font-size:11.5px;color:var(--ink-soft);font-weight:700;margin-top:4px}
+  .pricing{margin-top:18px}
+  .pricing h2{margin:0 0 10px;font-size:18px;letter-spacing:-.01em}
+  .pricing-grid{display:grid;gap:12px}
+  .price-card{background:linear-gradient(180deg,var(--card),var(--card2));border:3px solid var(--edge);border-radius:26px;padding:16px;box-shadow:0 8px 0 rgba(0,0,0,.55), 0 20px 50px rgba(34,211,238,.18), inset 0 1px 0 rgba(255,255,255,.08)}
+  .price-card.vip{background:linear-gradient(180deg,#3a2680,#24165a);box-shadow:0 8px 0 rgba(0,0,0,.55), 0 20px 50px rgba(253,224,71,.25), inset 0 1px 0 rgba(255,255,255,.1)}
+  .price-head{display:flex;justify-content:flex-start;margin-bottom:8px}
+  .price-badge{display:inline-flex;padding:6px 12px;border-radius:999px;background:linear-gradient(135deg,var(--lime),var(--cyan));border:2px solid var(--edge);font-weight:900;font-size:12px;color:#04212b}
+  .price-badge.vip-badge{background:linear-gradient(135deg,var(--lemon),#fef08a);color:#2a1a00}
+  .price-title{font-weight:900;font-size:22px;letter-spacing:-.02em;margin-bottom:10px}
+  .price-list{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
+  .price-list li{font-size:13.5px;font-weight:700;color:var(--ink-soft);padding-left:20px;position:relative}
+  .price-list li::before{content:"✓";position:absolute;left:0;color:var(--lime);font-weight:900}
+  .vip-btn{background:linear-gradient(135deg,var(--lemon),#fef08a)!important;color:#2a1a00!important}
 </style>
 </head>
 <body class="not-tg">
@@ -118,25 +130,55 @@
       <div class="server"><span class="flag">🇷🇺</span><div><div class="name">Moscow 10461</div><div class="meta">VLESS · TCP · Reality</div></div><span class="ping">Vision</span></div>
     </div>
 
+    <!-- Тарифы: VIP первым -->
+    <div class="pricing">
+      <h2>💎 Тарифы</h2>
+      <div class="pricing-grid">
+        <div class="price-card vip">
+          <div class="price-head"><span class="price-badge vip-badge">VIP</span></div>
+          <div class="price-title">20 серверов · без лимитов</div>
+          <ul class="price-list">
+            <li>20 серверов</li>
+            <li>Без ограничения трафика</li>
+            <li>Приоритетные серверы</li>
+            <li>Поддержка в приоритете</li>
+          </ul>
+          <a class="btn primary vip-btn" href="https://bebebebe4.github.io/deazerr-VPN/vip.txt">
+            <span class="ico">💎</span> VIP-подписка
+          </a>
+        </div>
+
+        <div class="price-card free">
+          <div class="price-head"><span class="price-badge">Бесплатно</span></div>
+          <div class="price-title">Базовый доступ</div>
+          <ul class="price-list">
+            <li>8 серверов в 6 странах</li>
+            <li>VLESS · TCP · Reality</li>
+            <li>Без регистрации</li>
+            <li>Обновление подписки 🔄</li>
+          </ul>
+          <a class="btn primary" href="https://bebebebe4.github.io/deazerr-VPN/open.html">
+            <span class="ico">⚡</span> Подключить
+          </a>
+        </div>
+      </div>
+    </div>
+
     <!-- Блок iOS -->
     <div class="ios-box" id="ios">
       <h2>📱 iPhone / iPad</h2>
-      <p class="ios-note">
-        Используй бесплатное приложение <b>v2RAGE</b> (есть в App Store, на русском).
-        Если не находишь в российском App Store — смени регион Apple ID на <b>Казахстан</b> или <b>США</b>
-        (Настройки → Apple ID → Страна/Регион).
+      <ol>
+        <li>Скачай <b>Happ</b> из App Store (официально есть).</li>
+        <li>Открой Happ → <b>Подписки</b> → <b>+</b>.</li>
+        <li>Вставь ссылку на подписку (кнопка ниже или QR).</li>
+        <li>Выбери сервер и нажми <b>Подключить</b>.</li>
+      </ol>
+      <p style="font-size:13px;color:var(--ink-soft);margin:0 0 10px;line-height:1.45">
+        Если Happ не ставится — используй <b>v2RayTun</b>, <b>V2Box</b> или <b>Streisand</b> (все бесплатные, поддерживают VLESS Reality).
       </p>
 
-      <ol>
-        <li>Установи <b>v2RAGE</b> из App Store.</li>
-        <li>Открой приложение → <b>+</b> / <b>Добавить подписку</b>.</li>
-        <li>Вставь ссылку на подписку (кнопка ниже).</li>
-        <li>Выбери сервер и нажми <b>Подключить</b>.</li>
-        <li>Разреши VPN-профиль в iOS (пароль / Face ID).</li>
-      </ol>
-
-      <a class="btn ios" href="https://apps.apple.com/app/v2rage/id6741443338" target="_blank" rel="noopener">
-        <span class="ico">⬇️</span> Скачать v2RAGE (App Store)
+      <a class="btn ios" href="https://apps.apple.com/app/happ-proxy-utility/id6504287215" target="_blank" rel="noopener">
+        <span class="ico">⬇️</span> Скачать Happ (App Store)
       </a>
 
       <button class="btn ghost" id="copyIosBtn" type="button" style="margin-top:12px">
@@ -149,7 +191,7 @@
       <div class="qr-cap">Наведи камеру iPhone, чтобы открыть подписку</div>
     </div>
 
-    <div class="foot">Deazerr VPN · Happ Android · v2RAGE iOS · Telegram Mini App · PWA</div>
+    <div class="foot">Deazerr VPN · Happ Android · Happ iOS · Telegram Mini App · PWA</div>
   </div>
 
   <div class="bottom-bar">
@@ -161,6 +203,7 @@
 <script>
   const OPEN_PAGE = "https://bebebebe4.github.io/deazerr-VPN/open.html";
   const SUB_URL   = "https://bebebebe4.github.io/deazerr-VPN/deazerr.txt";
+  const VIP_URL   = "https://bebebebe4.github.io/deazerr-VPN/vip.txt";
 
   const addBtn = document.getElementById("addBtn");
   const addBtnBottom = document.getElementById("addBtnBottom");
@@ -168,7 +211,6 @@
   addBtn.href = OPEN_PAGE;
   addBtnBottom.href = OPEN_PAGE;
 
-  // QR-код подписки
   document.getElementById("qrImg").src =
     "https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=" + encodeURIComponent(SUB_URL);
 
@@ -220,7 +262,6 @@
   document.getElementById("copyBtn").addEventListener("click", copySub);
   document.getElementById("copyIosBtn").addEventListener("click", copySub);
 
-  // PWA
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("/deazerr-VPN/sw.js", { scope: "/deazerr-VPN/" });
   }
