@@ -1,4 +1,4 @@
-profile-title: Deazerr VPN VIP
+#profile-title: Deazerr VPN VIP
 vless://4e2f7920-bfe4-466b-9a06-b922e78adb65@de1.song69.fun:2107?encryption=none&flow=xtls-rprx-vision&security=reality&sni=de1.song69.fun&fp=firefox&pbk=pvgNn1v3EzCHgrPLKSqxQzPQIdLfvLhhRnubL0jRJTI&type=tcp#🇩🇪 Germany 2107 VIP
 vless://4e2f7920-bfe4-466b-9a06-b922e78adb65@109.122.46.101:2107?encryption=none&flow=xtls-rprx-vision&security=reality&sni=us.song69.fun&fp=firefox&pbk=ulqvx_FnKfQ0iZoeMpzBbcgxvR39LLNtfY5zdO5Eayk&type=tcp#🇺🇸 USA 2107 VIP
 vless://4e2f7920-bfe4-466b-9a06-b922e78adb65@de1.song69.fun:2117?encryption=none&flow=xtls-rprx-vision&security=reality&sni=de1.song69.fun&fp=firefox&pbk=pvgNn1v3EzCHgrPLKSqxQzPQIdLfvLhhRnubL0jRJTI&type=tcp#🇳🇱 Netherlands 2117 VIP
