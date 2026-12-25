@@ -90,6 +90,12 @@
   .price-list li{font-size:13.5px;font-weight:700;color:var(--ink-soft);padding-left:20px;position:relative}
   .price-list li::before{content:"✓";position:absolute;left:0;color:var(--lime);font-weight:900}
   .vip-btn{background:linear-gradient(135deg,var(--lemon),#fef08a)!important;color:#2a1a00!important}
+  .modal{position:fixed;inset:0;background:rgba(9,5,20,.78);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .modal.show{display:flex}
+  .modal-card{background:#1b1140;border:3px solid var(--edge);border-radius:24px;padding:20px;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .modal-card h3{margin:0 0 8px;font-size:20px}
+  .modal-card p{margin:0 0 14px;font-size:14px;color:var(--ink-soft);line-height:1.45}
+  .modal-actions{display:flex;flex-direction:column;gap:10px}
 </style>
 </head>
 <body class="not-tg">
@@ -143,9 +149,9 @@
             <li>Приоритетные серверы</li>
             <li>Поддержка в приоритете</li>
           </ul>
-          <a class="btn primary vip-btn" href="https://t.me/deazerrvpnbot" target="_blank" rel="noopener">
+          <button class="btn primary vip-btn" id="vipBtn" type="button">
             <span class="ico">💎</span> VIP-подписка
-          </a>
+          </button>
         </div>
 
         <div class="price-card free">
@@ -196,6 +202,20 @@
 
   <div class="bottom-bar">
     <a class="btn primary" id="addBtnBottom" href="#"><span class="ico">⚡</span> Подключить Happ</a>
+  </div>
+
+  <!-- VIP modal -->
+  <div class="modal" id="vipModal">
+    <div class="modal-card">
+      <h3>💎 Подключить VIP</h3>
+      <p>VIP — 20 серверов, без ограничения трафика и приоритетная поддержка.<br><br>Нажми «Написать в бот», затем отправь <b>/support</b> — расскажем, как подключить VIP.</p>
+      <div class="modal-actions">
+        <a class="btn primary" href="https://t.me/deazerrvpnbot" target="_blank" rel="noopener">
+          <span class="ico">💬</span> Написать в бот
+        </a>
+        <button class="btn ghost" id="vipClose" type="button">Закрыть</button>
+      </div>
+    </div>
   </div>
 
   <div class="toast" id="toast">Ссылка скопирована</div>
@@ -260,6 +280,17 @@
   addBtnBottom.addEventListener("click", openHapp);
   document.getElementById("copyBtn").addEventListener("click", copySub);
   document.getElementById("copyIosBtn").addEventListener("click", copySub);
+
+  // VIP modal
+  const vipModal = document.getElementById("vipModal");
+  const vipBtn = document.getElementById("vipBtn");
+  const vipClose = document.getElementById("vipClose");
+
+  vipBtn?.addEventListener("click", () => vipModal.classList.add("show"));
+  vipClose?.addEventListener("click", () => vipModal.classList.remove("show"));
+  vipModal?.addEventListener("click", (e) => {
+    if (e.target === vipModal) vipModal.classList.remove("show");
+  });
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("/deazerr-VPN/sw.js", { scope: "/deazerr-VPN/" });
